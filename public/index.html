@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Painel · 52ª Campanha de Popularização</title>
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<section id="login" hidden>
+  <form id="f-login" class="caixa-login" autocomplete="on">
+    <h1>Painel da Campanha</h1>
+    <p>52ª Campanha de Popularização Teatro &amp; Dança</p>
+    <label>Usuário<input name="usuario" autocomplete="username" required></label>
+    <label>Senha<input name="senha" type="password" autocomplete="current-password" required></label>
+    <button class="btn" type="submit">Entrar</button>
+    <p id="erro-login" class="erro" role="alert"></p>
+  </form>
+</section>
+
+<div id="app" hidden>
+  <header class="topo">
+    <div><strong>Painel da Campanha</strong><span class="sub">52ª Campanha de Popularização Teatro &amp; Dança · 6 a 31 de janeiro de 2027</span></div>
+    <nav>
+      <button data-aba="resumo" class="on">Resumo</button>
+      <button data-aba="espetaculos">Espetáculos</button>
+      <button data-aba="navegacao">Navegação e busca</button>
+      <button data-aba="publico">Público</button>
+      <button data-aba="qr">QR Codes</button>
+    </nav>
+    <div class="acoes">
+      <button class="btn claro" id="b-relatorio">Gerar relatório</button>
+      <button class="btn claro" id="b-csv">Baixar CSV</button>
+      <button class="btn claro" id="b-sair">Sair</button>
+    </div>
+  </header>
+  <div class="filtros">
+    <label>Período
+      <select id="periodo">
+        <option value="tudo">Tudo</option><option value="hoje">Hoje</option><option value="7">Últimos 7 dias</option>
+        <option value="30">Últimos 30 dias</option><option value="custom">Escolher datas…</option>
+      </select>
+    </label>
+    <span id="datas" hidden><input type="date" id="de"> a <input type="date" id="ate"></span>
+    <label>Origem
+      <select id="origem"><option value="">Todas</option></select>
+    </label>
+    <button class="btn claro" id="b-atualizar">Atualizar</button>
+    <span id="status" class="status"></span>
+  </div>
+  <main id="conteudo"></main>
+</div>
+<div id="msg-global" class="msg-global" hidden></div>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>
