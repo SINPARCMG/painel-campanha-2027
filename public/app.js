@@ -41,6 +41,7 @@ function carregarDados(j) {
     const o = {}; for (const c of j.cols) o[c] = String(r[ix[c]] ?? '');
     o.t = new Date(o.data_hora); return o;
   }).filter(o => !isNaN(o.t) && o.evento);
+  NOMES = null;
   const cont = {}; for (const o of TODOS) { const k = o.origem || ''; (cont[k] ||= new Set()).add(o.sessao); }
   const sel = $('#origem'), atual = sel.value;
   sel.innerHTML = '<option value="">Todas</option><option value="__direto">Sem origem (acesso direto)</option>' +
@@ -112,7 +113,8 @@ function colunas(itens) { // [[rótulo, valor]]
   const m = Math.max(1, ...itens.map(i => i[1]));
   return '<div class="colunas">' + itens.map(([k, n]) => `<div class="col" title="${esc(k)}: ${n}"><em>${n || ''}</em><i style="height:${100 * n / m * .72}%"></i><small>${esc(k)}</small></div>`).join('') + '</div>';
 }
-const titulosDe = id => { const r = TODOS.find(x => x.espetaculo === id && x.titulo); return r ? r.titulo : id; };
+let NOMES = null; // id -> título, montado uma vez por carga
+const titulosDe = id => (NOMES ||= new Map(TODOS.filter(x => x.espetaculo && x.titulo).map(x => [x.espetaculo, x.titulo]))).get(id) || id;
 const rotEsp = id => titulosDe(id);
 
 /* ---------- seções ---------- */
@@ -279,7 +281,7 @@ $('#b-relatorio').addEventListener('click', () => {
 });
 $('#b-csv').addEventListener('click', () => {
   const cols = ['data_hora', 'sessao', 'origem', 'evento', 'espetaculo', 'titulo', 'categoria', 'local', 'extra', 'referrer', 'dispositivo', 'genero', 'sistema', 'idioma'];
-  const cel = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+  const cel = v => { const s = String(v ?? ''); return '"' + (/^\s*[=+\-@]/.test(s) ? "'" + s : s).replace(/"/g, '""') + '"'; };
   const csv = '﻿' + [cols.join(';'), ...VISAO.map(r => cols.map(c => cel(r[c])).join(';'))].join('\r\n');
   baixar(`campanha-eventos-${new Date().toISOString().slice(0, 10)}.csv`, new Blob([csv], { type: 'text/csv;charset=utf-8' }));
 });
